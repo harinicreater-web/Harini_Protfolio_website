@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Harini Loganathan | CS Portfolio</title>
+    <!-- Google Fonts + Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ========== MAIN STYLES ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fefefe;
+            color: #111827;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #c0262d, #7c2d12);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .logo .dot { color: #c0262d; background: none; -webkit-background-clip: unset; }
+
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #374151;
+            transition: 0.2s;
+        }
+        .nav-links a:hover, .nav-links a.active-nav { color: #c0262d; }
+        .active-nav { font-weight: 700 !important; border-bottom: 2px solid #c0262d; padding-bottom: 2px; }
+        .burger {
+            display: none;
+            font-size: 1.7rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 6rem 2rem 4rem;
+            background: linear-gradient(115deg, #fff9f5 0%, #fff1e6 100%);
+        }
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+        .hero-content { flex: 1.2; }
+        .greeting { font-size: 1rem; letter-spacing: 3px; color: #b45309; font-weight: 600; }
+        .hero-content h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            margin: 0.5rem 0;
+            background: linear-gradient(145deg, #9a3412, #b91c1c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .typed-wrapper { font-size: 1.4rem; margin: 0.5rem 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
+        .static-text { color: #374151; font-weight: 500; }
+        .dynamic-text { color: #c0262d; border-right: 2px solid #c0262d; padding-right: 5px; animation: blink 0.7s step-end infinite; font-weight: 600; }
+        @keyframes blink { 0%,100%{border-color:#c0262d} 50%{border-color:transparent} }
+        .hero-description { font-size: 1.1rem; color: #4b5563; max-width: 550px; margin: 1rem 0; }
+        .hero-buttons { display: flex; gap: 1rem; margin: 1.5rem 0; }
+        .btn {
+            display: inline-block; padding: 0.75rem 1.8rem; border-radius: 40px; font-weight: 600;
+            text-decoration: none; transition: 0.2s; border: none; cursor: pointer;
+        }
+        .btn-primary { background: #b91c1c; color: white; box-shadow: 0 4px 10px rgba(185,28,28,0.3); }
+        .btn-primary:hover { background: #7f1d1d; transform: translateY(-3px); }
+        .btn-outline { background: transparent; border: 2px solid #b91c1c; color: #b91c1c; }
+        .btn-outline:hover { background: #b91c1c; color: white; transform: translateY(-3px); }
+        .hero-social { display: flex; gap: 1.2rem; margin-top: 1rem; }
+        .hero-social a { background: white; width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; color: #b91c1c; font-size: 1.2rem; transition: 0.2s; box-shadow: 0 4px 8px rgba(0,0,0,0.05); }
+        .hero-social a:hover { background: #b91c1c; color: white; transform: translateY(-3px); }
+        .hero-avatar { flex: 0.8; display: flex; justify-content: center; }
+        .avatar-circle { width: 260px; height: 260px; background: linear-gradient(145deg, #fed7aa, #fdba74); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 25px 35px -12px rgba(0,0,0,0.2); }
+        .avatar-circle i { font-size: 7rem; color: #7c2d12; }
+
+        /* Section Titles */
+        .section-title {
+            font-size: 2.5rem; font-weight: 700; text-align: center; margin-bottom: 3rem; position: relative; color: #1e1b2c;
+        }
+        .section-title:after {
+            content: ''; position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%);
+            width: 70px; height: 4px; background: #b91c1c; border-radius: 4px;
+        }
+        
+        /* About */
+        .about { padding: 5rem 0; background: white; }
+        .about-grid { display: flex; gap: 3rem; flex-wrap: wrap; }
+        .about-text { flex: 2; }
+        .highlight-bio { font-size: 1.1rem; background: #fff7ed; padding: 1.6rem; border-radius: 24px; border-left: 5px solid #b91c1c; margin-bottom: 1.5rem; }
+        .personal-details, .education-mini { background: #fef9f5; padding: 1rem 1.2rem; border-radius: 20px; margin: 1rem 0; }
+        .personal-details div { margin: 0.6rem 0; }
+        .personal-details i, .education-mini i { width: 28px; color: #b91c1c; }
+        .education-mini ul { margin-top: 0.5rem; padding-left: 1.2rem; }
+        .about-stats { flex: 1; display: flex; flex-direction: column; gap: 1.5rem; }
+        .stat-card { background: #fef2e8; padding: 1.4rem; text-align: center; border-radius: 24px; transition: 0.2s; border: 1px solid #ffddd5; }
+        .stat-card i { font-size: 2rem; color: #b45309; }
+        .stat-card h3 { font-size: 2rem; margin: 0.4rem 0; }
+
+        /* Skills */
+        .skills { background: #fefaf7; padding: 5rem 0; }
+        .skills-wrapper { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; }
+        .skill-category { background: white; padding: 1.6rem; border-radius: 28px; box-shadow: 0 5px 12px rgba(0,0,0,0.03); border: 1px solid #ffede3; transition: 0.2s; }
+        .skill-category:hover { transform: translateY(-5px); border-color: #f9bc8c; }
+        .skill-category h3 { font-size: 1.3rem; margin-bottom: 1rem; display: flex; gap: 8px; color: #7c2d12; }
+        .skill-category ul { list-style: none; }
+        .skill-category li { padding: 0.45rem 0; border-bottom: 1px dashed #f0e4da; }
+
+        /* Projects */
+        .projects { padding: 5rem 0; background: #ffffff; }
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 2rem; }
+        .project-card { background: white; border-radius: 28px; overflow: hidden; border: 1px solid #ffe4d6; transition: 0.2s; box-shadow: 0 5px 15px rgba(0,0,0,0.02); }
+        .project-card:hover { transform: translateY(-7px); box-shadow: 0 20px 28px -12px rgba(185,28,28,0.15); border-color: #fbbf9b; }
+        .project-icon { background: #fff3ea; padding: 1.4rem; text-align: center; }
+        .project-icon i { font-size: 2.5rem; color: #b91c1c; }
+        .project-card h3 { font-size: 1.4rem; margin: 1rem 1rem 0.5rem; }
+        .project-card p { margin: 0 1rem 1rem; color: #4b5563; font-size: 0.95rem; }
+        .project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 1rem 1.2rem; }
+        .project-tags span { background: #ffe4db; padding: 0.2rem 0.7rem; border-radius: 30px; font-size: 0.7rem; font-weight: 600; color: #9a3412; }
+
+        /* Achievements & Internships */
+        .achievements { background: #fef6ef; padding: 5rem 0; }
+        .achievements-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .achieve-card { background: white; border-radius: 30px; padding: 1.8rem; box-shadow: 0 8px 20px rgba(0,0,0,0.02); border-bottom: 4px solid #b91c1c; transition: 0.2s; }
+        .achieve-card i { font-size: 2.2rem; color: #b91c1c; margin-bottom: 1rem; }
+        .achieve-card h3 { margin-bottom: 1rem; font-size: 1.4rem; }
+
+        /* Contact - No Reference Section */
+        .contact { padding: 5rem 0; background: #faf2eb; }
+        .contact-wrapper { display: flex; flex-wrap: wrap; gap: 3rem; background: white; border-radius: 36px; padding: 2.5rem; box-shadow: 0 20px 30px -12px rgba(0,0,0,0.05); }
+        .contact-info { flex: 1; }
+        .contact-info h3 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+        .contact-details div { margin: 1rem 0; }
+        .contact-details i { width: 32px; color: #b91c1c; }
+        .contact-form { flex: 1; }
+        .form-group { margin-bottom: 1.2rem; }
+        input, textarea { width: 100%; padding: 1rem; border-radius: 32px; border: 1px solid #f3cfbe; font-family: inherit; background: #fffdfb; transition: 0.2s; }
+        input:focus, textarea:focus { outline: none; border-color: #b91c1c; box-shadow: 0 0 0 3px rgba(185,28,28,0.1); }
+        .form-feedback { margin-top: 0.8rem; }
+
+        /* Footer */
+        .footer { background: #271c15; color: #e7e5e4; text-align: center; padding: 2rem; }
+        .social-links { display: flex; justify-content: center; gap: 1.5rem; margin-top: 1rem; }
+        .social-links a { color: #d6ccc2; font-size: 1.2rem; }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero-container { flex-direction: column-reverse; text-align: center; }
+            .hero-buttons, .hero-social { justify-content: center; }
+            .typed-wrapper { justify-content: center; }
+            .about-grid { flex-direction: column; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: absolute; top: 70px; left: 0; width: 100%; background: white; flex-direction: column; padding: 2rem; text-align: center; gap: 1.5rem; box-shadow: 0 15px 25px rgba(0,0,0,0.05); }
+            .nav-links.active { display: flex; }
+            .burger { display: block; }
+            .hero-content h1 { font-size: 2.6rem; }
+            .section-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">Harini<span class="dot">.</span>L</div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-item">Home</a></li>
+                <li><a href="#about" class="nav-item">About</a></li>
+                <li><a href="#skills" class="nav-item">Skills</a></li>
+                <li><a href="#projects" class="nav-item">Projects</a></li>
+                <li><a href="#achievements" class="nav-item">Achievements</a></li>
+                <li><a href="#contact" class="nav-item">Contact</a></li>
+            </ul>
+            <div class="burger" id="burgerMenu"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <span class="greeting">Hello, I'm</span>
+                <h1>Harini Loganathan</h1>
+                <div class="typed-wrapper"><span class="static-text">Computer Science Student & </span><span class="dynamic-text" id="dynamicText"></span></div>
+                <p class="hero-description">Passionate about AI, Web Development & DBMS | 3× Academic Rank Holder | Hackathon Runner-Up</p>
+                <div class="hero-buttons"><a href="#projects" class="btn btn-primary">Explore Work</a><a href="#contact" class="btn btn-outline">Contact Me</a></div>
+                <div class="hero-social"><a href="https://www.linkedin.com/in/harini-loganathan-ms456" target="_blank"><i class="fab fa-linkedin-in"></i></a><a href="https://github.com/hariniloganathan04-lgtm" target="_blank"><i class="fab fa-github"></i></a><a href="mailto:hariniloganathan04@gmail.com"><i class="fas fa-envelope"></i></a></div>
+            </div>
+            <div class="hero-avatar"><div class="avatar-circle"><i class="fas fa-laptop-code"></i></div></div>
+        </div>
+    </section>
+
+    <!-- About + Career Summary -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p class="highlight-bio">Currently pursuing B.Sc. in Computer Science with strong foundations in programming, data structures, and database management. Passionate about applying academic learning to real-world projects and solving challenging IT problems. Quick learner with excellent teamwork and communication skills, eager to contribute to software development roles.</p>
+                    <div class="personal-details">
+                        <div><i class="fas fa-graduation-cap"></i> B.Sc. Computer Science · Bishop Heber College · 2023–2026 · CGPA: 9.10% (5th Sem)</div>
+                        <div><i class="fas fa-map-marker-alt"></i> Trichy, India</div>
+                        <div><i class="fas fa-phone-alt"></i> +91 9047274780</div>
+                        <div><i class="fas fa-envelope"></i> hariniloganathan04@gmail.com</div>
+                    </div>
+                    <div class="education-mini">
+                        <h4><i class="fas fa-school"></i> Education Snapshot</h4>
+                        <ul>
+                            <li><strong>HSC (Class 12):</strong> 76.67% - Seva Sangam Girls HSS, Trichy (2023)</li>
+                            <li><strong>SSLC:</strong> Passed (COVID guidelines) - Seva Sangam Girls HSS</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-card"><i class="fas fa-trophy"></i><h3>3x</h3><p>Semester Rank Holder</p></div>
+                    <div class="stat-card"><i class="fas fa-code-branch"></i><h3>10+</h3><p>Projects Delivered</p></div>
+                    <div class="stat-card"><i class="fas fa-medal"></i><h3>Runner-up</h3><p>Heber Hackathon</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2 class="section-title">Technical & Professional Arsenal</h2>
+            <div class="skills-wrapper">
+                <div class="skill-category"><h3><i class="fas fa-code"></i> Core Tech</h3><ul><li>Python, Java, C++ (OOPS)</li><li>DSA & Algorithms</li><li>DBMS, SQL, MongoDB</li><li>Machine Learning, Big Data Analytics</li></ul></div>
+                <div class="skill-category"><h3><i class="fas fa-globe"></i> Web & Frameworks</h3><ul><li>Django, Flask</li><li>HTML5, CSS3, JavaScript</li><li>Bootstrap, REST APIs</li><li>DeepSeek API, Selenium</li></ul></div>
+                <div class="skill-category"><h3><i class="fas fa-database"></i> Data & Tools</h3><ul><li>Pandas, NumPy</li><li>TF-IDF, Naïve Bayes</li><li>Git & GitHub</li><li>VS Code, Jupyter</li></ul></div>
+                <div class="skill-category"><h3><i class="fas fa-users"></i> Soft Skills</h3><ul><li>Teamwork & Collaboration</li><li>Communication & Problem Solving</li><li>Quick Learner & Availability</li><li>Analytical Thinking</li></ul></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="projects-grid" id="projectsContainer"></div>
+        </div>
+    </section>
+
+    <!-- Achievements + Internships + Badges (No Reference) -->
+    <section id="achievements" class="achievements">
+        <div class="container">
+            <h2 class="section-title">Honors & Internships</h2>
+            <div class="achievements-grid">
+                <div class="achieve-card">
+                    <i class="fas fa-medal"></i>
+                    <h3>Academic Excellence</h3>
+                    <p>🥇 1st Position in 3rd, 4th & 5th Semester (92.10%) — Bishop Heber College</p>
+                    <p>🏆 Runner-up @ Heber Hackathon (Inter-College Level)</p>
+                </div>
+                <div class="achieve-card">
+                    <i class="fas fa-briefcase"></i>
+                    <h3>Internship Experience</h3>
+                    <p><strong>Cybernaut Ed-Tech Company</strong> — Intern (Oct 2025 – Jan 2026)<br>Worked on Python projects, API integrations, and web solutions.</p>
+                    <p>✔ Python Project Intern @ Cybernaut EdTech Limited</p>
+                </div>
+                <div class="achieve-card">
+                    <i class="fas fa-certificate"></i>
+                    <h3>Certifications & Badges</h3>
+                    <p>✅ Cybernaut Tech Trio (C++, Java, Python)<br>✅ MongoDB Basics<br>✅ Data Science & Analytics (HP Life)<br>✅ AWS Cloud Foundations – Training Badge<br>⭐ 3 Stars (C++, Java, Python) – HackerRank 2025</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section - Reference Removed -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>Let's Collaborate</h3>
+                    <p>Open to internships & software development roles — eager to contribute!</p>
+                    <div class="contact-details">
+                        <div><i class="fas fa-phone-alt"></i> +91 9047274780</div>
+                        <div><i class="fas fa-envelope"></i> harinicreater@gmail.com</div>
+                        <div><i class="fab fa-linkedin"></i> linkedin.com/in/harini-loganathan-ms456</div>
+                        <div><i class="fab fa-github"></i> https://github.com/harinicreater-web</div>
+                    </div>
+                </div>
+                <form id="contactForm" class="contact-form">
+                    <div class="form-group"><input type="text" id="name" placeholder="Full Name" required></div>
+                    <div class="form-group"><input type="email" id="email" placeholder="Email Address" required></div>
+                    <div class="form-group"><textarea rows="4" id="message" placeholder="Message / Opportunity details..."></textarea></div>
+                    <button type="submit" class="btn btn-primary">Send Message <i class="fas fa-paper-plane"></i></button>
+                    <p class="form-feedback" id="formFeedback"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 Harini Loganathan — Built with dedication & modern web technologies. All achievements reflected from resume.</p>
+            <div class="social-links"><a href="#"><i class="fab fa-github"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fas fa-envelope"></i></a></div>
+        </div>
+    </footer>
+
+    <script>
+        // ========== INTERACTIVE SCRIPT ==========
+        document.addEventListener('DOMContentLoaded', () => {
+            // Typing animation for dynamic roles
+            const roles = ["AI/ML Explorer", "Django Developer", "Hackathon Runner-up", "Python Enthusiast", "Problem Solver"];
+            let roleIndex = 0, charIndex = 0, isDeleting = false;
+            const dynamicSpan = document.getElementById('dynamicText');
+            function typeEffect() {
+                if(!dynamicSpan) return;
+                const current = roles[roleIndex];
+                if (isDeleting) dynamicSpan.textContent = current.substring(0, charIndex - 1), charIndex--;
+                else dynamicSpan.textContent = current.substring(0, charIndex + 1), charIndex++;
+                if (!isDeleting && charIndex === current.length) { isDeleting = true; setTimeout(typeEffect, 1700); return; }
+                if (isDeleting && charIndex === 0) { isDeleting = false; roleIndex = (roleIndex + 1) % roles.length; setTimeout(typeEffect, 200); return; }
+                setTimeout(typeEffect, isDeleting ? 55 : 100);
+            }
+            if(dynamicSpan) typeEffect();
+
+            // Projects data (based on resume)
+            const projectsList = [
+                { title: "AI Chatbot", desc: "Interactive AI chatbot using HTML, CSS, JS & DeepSeek API with dynamic conversation.", tags: ["DeepSeek API", "JS", "HTML/CSS"] },
+                { title: "Feminine Plots", desc: "Web app for women/girl child schemes, deployed on Netlify — awareness platform.", tags: ["React", "Netlify", "UI/UX"] },
+                { title: "Interview Preparation Website", desc: "Smart Interview Assistant helping students crack technical and HR interviews.", tags: ["Django", "SQLite", "AI Tips"] },
+                { title: "Online BookStore (Django)", desc: "Django, Bootstrap, Google Gemini API, SQLite — full book browsing & recommendations.", tags: ["Django", "Gemini API", "Bootstrap"] },
+                { title: "Email Spam Classifier", desc: "ML + Naïve Bayes, NLP, TF-IDF to detect spam with 94% accuracy.", tags: ["Python", "Scikit-learn", "NLP"] },
+                { title: "IMDb Top 250 Scraper", desc: "Selenium WebDriver, Pandas & Headless Chrome to scrape top movie ratings.", tags: ["Selenium", "Pandas", "Automation"] },
+                { title: "Smart Expense Tracker", desc: "Django based expense tracking with categories, charts & daily reports.", tags: ["Django", "SQLite", "Chart.js"] }
+            ];
+            const container = document.getElementById('projectsContainer');
+            if(container) {
+                projectsList.forEach(proj => {
+                    const card = document.createElement('div');
+                    card.className = 'project-card';
+                    card.innerHTML = `<div class="project-icon"><i class="fas fa-folder-open"></i></div><h3>${proj.title}</h3><p>${proj.desc}</p><div class="project-tags">${proj.tags.map(t => `<span>${t}</span>`).join('')}</div>`;
+                    container.appendChild(card);
+                });
+            }
+
+            // Mobile menu toggle
+            const burger = document.getElementById('burgerMenu');
+            const navLinks = document.querySelector('.nav-links');
+            if(burger && navLinks){
+                burger.addEventListener('click', () => navLinks.classList.toggle('active'));
+                document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('active')));
+            }
+
+            // Contact form handler
+            const form = document.getElementById('contactForm');
+            const feedback = document.getElementById('formFeedback');
+            if(form){
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const name = document.getElementById('name').value.trim();
+                    const email = document.getElementById('email').value.trim();
+                    const msg = document.getElementById('message').value.trim();
+                    if(!name || !email || !msg){
+                        feedback.textContent = '❌ Please fill all fields.';
+                        feedback.style.color = '#b91c1c';
+                        setTimeout(()=>feedback.textContent='',2500);
+                        return;
+                    }
+                    if(!email.includes('@')){ feedback.textContent = 'Valid email required.'; feedback.style.color='#b91c1c'; setTimeout(()=>feedback.textContent='',2000); return; }
+                    feedback.textContent = `✨ Thanks ${name}! I'll get back to you soon.`;
+                    feedback.style.color = '#15803d';
+                    form.reset();
+                    setTimeout(()=>feedback.textContent='',3000);
+                });
+            }
+
+            // Active navigation highlight & smooth scroll
+            const sections = document.querySelectorAll('section');
+            const navItems = document.querySelectorAll('.nav-links a');
+            function setActive() {
+                let current = '';
+                const scrollPos = window.scrollY + 120;
+                sections.forEach(section => {
+                    const top = section.offsetTop, height = section.clientHeight;
+                    if(scrollPos >= top && scrollPos < top+height) current = section.getAttribute('id');
+                });
+                navItems.forEach(link => {
+                    link.classList.remove('active-nav');
+                    if(link.getAttribute('href') === `#${current}`) link.classList.add('active-nav');
+                });
+            }
+            window.addEventListener('scroll', setActive);
+            setActive();
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e){
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if(target){
+                        e.preventDefault();
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
